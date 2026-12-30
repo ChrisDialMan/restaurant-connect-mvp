@@ -1,81 +1,102 @@
 import Link from "next/link";
-import { PLATFORM_NAME, PAYMENT_BRAND } from "@rc/shared";
+import { PLATFORM_NAME } from "@rc/shared";
 import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 
 export default function HomePage() {
   return (
-    <div className="space-y-8">
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-          Dansk restaurant-matchmaking · MVP
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Find ledige vagter og dygtigt personale – helt direkte.
-        </h1>
-        <p className="mt-3 max-w-2xl text-base text-slate-600">
-          {PLATFORM_NAME} forbinder restauranter, caféer og barer med tjenere, kokke, bartendere og
-          opvaskere. I aftaler vilkår og afregner direkte med hinanden – platformen er kun mellemmand.
-        </p>
+    <div className="space-y-12">
+      <section className="hero-gradient relative overflow-hidden rounded-3xl border border-teal-100 p-8 sm:p-12">
+        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-200/40 blur-3xl" />
+        <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-teal-200/40 blur-3xl" />
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="/auth/signup"
-            className="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
-          >
-            Kom i gang gratis
-          </Link>
-          <Link
-            href="/vagter"
-            className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
-          >
-            Se jobfeed
-          </Link>
-          <Link
-            href="/auth/login"
-            className="rounded-lg px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-          >
-            Har du allerede en konto? Log ind
-          </Link>
+        <div className="relative grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
+              Dansk restaurant-matchmaking · MVP
+            </p>
+            <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+              Find ledige vagter og dygtigt personale – helt direkte.
+            </h1>
+            <p className="mt-4 max-w-xl text-lg text-slate-600">
+              {PLATFORM_NAME} forbinder restauranter, caféer og barer med tjenere, kokke, bartendere og opvaskere. I aftaler vilkår og afregner direkte med hinanden.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/auth/signup"
+                className="rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-teal-700"
+              >
+                Kom i gang gratis
+              </Link>
+              <Link
+                href="/vagter"
+                className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+              >
+                Se jobfeed
+              </Link>
+            </div>
+          </div>
+
+          <div className="hidden lg:block">
+            <div className="aspect-video rounded-2xl bg-gradient-to-br from-teal-100 to-amber-100 p-8 flex items-center justify-center shadow-inner">
+              <div className="text-center">
+                <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-teal-600 text-3xl font-bold text-white shadow-lg">
+                  VB
+                </div>
+                <p className="text-lg font-semibold text-slate-700">VagtBro</p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <DisclaimerBanner variant="intermediary" className="mt-6" />
+        <DisclaimerBanner variant="intermediary" className="mt-8" />
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {[
-          {
-            title: "Simpel onboarding",
-            desc: "Log ind med Google eller e-mail + adgangskode med e-mail-verifikation (ingen SMS). Restauranter angiver dansk CVR.",
-          },
-          {
-            title: "Jobfeed & direkte match",
-            desc: "Filtrér på bydel, dato, rolle og akutte vagter. Restauranten vælger blandt ansøgere og opretter et match med ét klik.",
-          },
-          {
-            title: "Live chat pr. match",
-            desc: "Aftal mødetid, påklædning og detaljer i chatten (Supabase Realtime) – kun synlig for jer to.",
-          },
-          {
-            title: "Anmod om betaling uden mellemmand",
-            desc:
-              "Medarbejderen sender et beløbsforslag med kopiknapper til " +
-              PAYMENT_BRAND.displayLabel +
-              ". Begge parter markerer selv betalt og modtaget.",
-          },
-          {
-            title: "Gensidige bedømmelser",
-            desc: "Efter hver gennemført vagt giver både restaurant og medarbejder 1–5 stjerner og en kort kommentar.",
-          },
-          {
-            title: "Anerkendelsesniveauer & Premium",
-            desc: "Seks niveauer fra Ny til Top. Premium-badget opnås gennem 100+ bekræftede vagter, høj rating og stærkt fremmøde.",
-          },
-        ].map((card) => (
-          <div key={card.title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h2 className="text-base font-semibold text-slate-900">{card.title}</h2>
-            <p className="mt-1.5 text-sm text-slate-600">{card.desc}</p>
-          </div>
-        ))}
+      <section>
+        <h2 className="mb-6 text-2xl font-bold text-slate-900">Sådan fungerer det</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              title: "Simpel onboarding",
+              desc: "Log ind med Google eller e-mail. Restauranter angiver CVR.",
+              icon: "✓",
+            },
+            {
+              title: "Jobfeed & match",
+              desc: "Filtrér på bydel, dato og rolle. Match med ét klik.",
+              icon: "📋",
+            },
+            {
+              title: "Live chat",
+              desc: "Aftal detaljer direkte i chatten – kun for jer to.",
+              icon: "💬",
+            },
+            {
+              title: "Betaling uden mellemmand",
+              desc: "Send beløb og brug MobilePay/Vipps direkte.",
+              icon: "💰",
+            },
+            {
+              title: "Gensidige ratings",
+              desc: "Giv 1–5 stjerner efter hver vagt.",
+              icon: "⭐",
+            },
+            {
+              title: "Niveauer & Premium",
+              desc: "Byg status gennem mange gennemførte vagter.",
+              icon: "🏆",
+            },
+          ].map((card) => (
+            <div
+              key={card.title}
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md"
+            >
+              <div className="mb-3 text-2xl">{card.icon}</div>
+              <h3 className="text-lg font-semibold text-slate-900">{card.title}</h3>
+              <p className="mt-1.5 text-sm text-slate-600">{card.desc}</p>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );
