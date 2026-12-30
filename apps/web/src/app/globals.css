@@ -1,12 +1,23 @@
+/* VagtBro design system */
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --color-primary: #0D9488;
+  --color-primary-dark: #0F766E;
+  --color-accent: #F59E0B;
+  --color-accent-soft: #FEF3C7;
+  --color-bg: #FFFBF5;
+  --color-surface: #FFFFFF;
+  --color-text: #1E293B;
+  --color-text-muted: #64748B;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background-color: var(--color-bg);
+  color: var(--color-text);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #FFFBF5 0%, #F0FDFA 50%, #FFFBEB 100%);
 }
