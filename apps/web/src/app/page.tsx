@@ -12,7 +12,13 @@ export default function HomePage() {
         <div className="relative grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
             <div className="mb-4 flex items-center gap-3">
-              <img src="/logo.jpg" alt="VagtBro logo" className="h-12 w-12 rounded-xl object-cover" />
+              <div
+                aria-hidden="true"
+                className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-teal-700 text-lg font-extrabold tracking-tight text-white shadow-md ring-1 ring-teal-800/10"
+              >
+                VB
+                <span className="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full bg-amber-400 ring-2 ring-white" />
+              </div>
               <span className="text-xl font-bold text-teal-700">VagtBro</span>
             </div>
             <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
@@ -42,11 +48,30 @@ export default function HomePage() {
           </div>
 
           <div className="hidden lg:block">
-            <img
-              src="/hero.jpg"
-              alt="Restaurant personale og restaurant mødes"
-              className="rounded-2xl shadow-lg"
-            />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-gradient-to-br from-teal-100 via-white to-amber-100 shadow-xl ring-1 ring-teal-100">
+              <div className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-teal-300/50 blur-2xl" />
+              <div className="absolute -bottom-20 -right-16 h-64 w-64 rounded-full bg-amber-300/50 blur-2xl" />
+              <div className="relative flex h-full flex-col justify-center gap-4 p-10">
+                {[
+                  { title: "Tjener · Fredag 18–23", sub: "Bistro Nørrebro · Ny vagt", tone: "teal" },
+                  { title: "Match!", sub: "Sofie ↔ Havnens Køkken", tone: "amber" },
+                  { title: "Kok · Lørdag 16–22", sub: "Vesterbro · 3 ansøgere", tone: "teal" },
+                ].map((c, i) => (
+                  <div
+                    key={c.title}
+                    className={`flex items-center gap-4 rounded-2xl bg-white/90 p-4 shadow-md backdrop-blur ${i === 1 ? "ml-12" : ""}`}
+                  >
+                    <div
+                      className={`h-11 w-11 shrink-0 rounded-full ${c.tone === "amber" ? "bg-amber-400" : "bg-teal-600"}`}
+                    />
+                    <div>
+                      <p className="font-semibold text-slate-900">{c.title}</p>
+                      <p className="text-sm text-slate-500">{c.sub}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
