@@ -11,6 +11,10 @@ export default function HomePage() {
 
         <div className="relative grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
+            <div className="mb-4 flex items-center gap-3">
+              <img src="/logo.jpg" alt="VagtBro logo" className="h-12 w-12 rounded-xl object-cover" />
+              <span className="text-xl font-bold text-teal-700">VagtBro</span>
+            </div>
             <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
               Dansk restaurant-matchmaking · MVP
             </p>
@@ -38,14 +42,11 @@ export default function HomePage() {
           </div>
 
           <div className="hidden lg:block">
-            <div className="aspect-video rounded-2xl bg-gradient-to-br from-teal-100 to-amber-100 p-8 flex items-center justify-center shadow-inner">
-              <div className="text-center">
-                <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-teal-600 text-3xl font-bold text-white shadow-lg">
-                  VB
-                </div>
-                <p className="text-lg font-semibold text-slate-700">VagtBro</p>
-              </div>
-            </div>
+            <img
+              src="/hero.jpg"
+              alt="Restaurant personale og restaurant mødes"
+              className="rounded-2xl shadow-lg"
+            />
           </div>
         </div>
 
