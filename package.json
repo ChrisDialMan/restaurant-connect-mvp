@@ -1,0 +1,25 @@
+{
+  "name": "restaurant-connect-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MVP for dansk restaurant connection-app (ren matchmaking – platformen håndterer aldrig penge eller løn)",
+  "workspaces": [
+    "packages/shared",
+    "apps/web"
+  ],
+  "scripts": {
+    "setup": "npm install && npm run build --workspace=@rc/shared",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "dev:web": "npm run dev --workspace=@rc/web",
+    "build:web": "npm run build --workspace=@rc/shared && npm run build --workspace=@rc/web",
+    "typecheck": "npm run typecheck --workspace=@rc/shared && npm run typecheck --workspace=@rc/web",
+    "lint": "npm run lint --workspace=@rc/web",
+    "test": "npm run test --workspace=@rc/shared",
+    "check": "npm run typecheck && npm run lint && npm run test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
